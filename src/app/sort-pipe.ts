@@ -2,6 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'sort',
+  // Set to false to make the pipe impure, allowing it to be re-evaluated on each change detection cycle
+  pure: false, 
 })
 export class SortPipe implements PipeTransform {
   transform(value: string[] | number[], order: 'asc' | 'desc' = 'asc') {
